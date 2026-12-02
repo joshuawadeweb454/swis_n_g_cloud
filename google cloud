@@ -1,0 +1,26 @@
+pip install google-cloud-storage
+gcloud auth application-default login
+from google.cloud import storage
+
+def create_gcs_bucket(bucket_name):
+    """Creates a new bucket in Google Cloud Storage."""
+    # Instantiates a client. It automatically picks up credentials
+    # from the environment via Application Default Credentials (ADC).
+    storage_client = storage.Client()
+
+    # Define the new bucket configuration
+    bucket = storage_client.bucket(bucket_name)
+    
+    # Optional: Define standard storage class and a location
+    bucket.storage_class = "STANDARD"
+    
+    # Create the bucket in the cloud
+    new_bucket = storage_client.create_bucket(bucket, location="us-central1")
+
+    print(f"Success: Bucket {new_bucket.name} created in {new_bucket.location}")
+    return new_bucket
+
+if __name__ == "__main__":
+    # Replace with a unique bucket name globally across all of GCP
+    MY_BUCKET_NAME = "my-unique-gcp-bucket-name-12345" 
+    create_gcs_bucket(MY_BUCKET_NAME)
