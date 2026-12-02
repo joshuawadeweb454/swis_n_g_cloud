@@ -1,0 +1,12 @@
+my-gcp-app/
+├── src/
+│   └── app.ts          # Your new TypeScript source file
+├── static/
+│   └── app.js          # Auto-generated JavaScript (loaded by index.html)
+├── templates/
+│   └── index.html      # Remains unchanged
+├── package.json        # Node dependencies (TypeScript)
+├── tsconfig.json       # TypeScript compiler settings
+├── app.py              # Python Flask backend
+├── requirements.txt    # Python dependencies
+└── Dockerfile          # Updated to compile TS during cloud build
