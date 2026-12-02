@@ -1,0 +1,8 @@
+my-gcp-app/
+├── static/
+│   └── app.js          # Frontend JavaScript
+├── templates/
+│   └── index.html      # HTML5 interface
+├── app.py              # Python Flask + Google Cloud backend
+├── requirements.txt    # Python dependencies
+└── Dockerfile          # Deployment instructions for Cloud Run
